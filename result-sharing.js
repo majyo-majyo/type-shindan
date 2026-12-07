@@ -1,7 +1,7 @@
 (function(){
  'use strict';
  const base='https://majyo-majyo.github.io/type-shindan/';
- const groups=new Set(['nickname-maker','workplace-type','marriage-type','money-type','oshi-type','personality16-type']);
+ const groups=new Set(['nickname-maker','workplace-type','marriage-type','money-type','oshi-type','personality16-type','hidden-talent']);
  function parts(group,key,variant){key=String(key).toLowerCase();variant=String(variant||'1');if(!groups.has(group)||!/^([a-z0-9]+)$/.test(key)||!['1','2'].includes(variant))throw new Error('Invalid result share key');return{group,key,variant};}
  function url(group,key,variant){const p=parts(group,key,variant);return base+'share/'+p.group+'/'+p.key+'-'+p.variant+'/';}
  function imageUrl(group,key,variant){const p=parts(group,key,variant);return base+'share/cards/'+p.group+'-'+p.key+'-'+p.variant+'.jpg';}
